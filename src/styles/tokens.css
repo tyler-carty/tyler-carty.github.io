@@ -1,0 +1,56 @@
+/* Design tokens. Dark only. Mirrors COLORS in src/pipeline/stages.js. */
+:root {
+  color-scheme: dark;
+
+  --bg: #05070c;
+  --bg-raised: rgba(11, 15, 24, 0.72);
+  --line: rgba(160, 190, 255, 0.14);
+  --line-strong: rgba(160, 190, 255, 0.32);
+  --text: #e8edf7;
+  --text-dim: #8a94a8;
+  --raw: #8fa3c8;
+  --clear: #6ef3d6;
+  --flag: #ff5a36;
+
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: var(--bg); }
+
+body {
+  margin: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Fixed full-viewport canvas behind the scrolling content. */
+.scene-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ---- Content-layer tokens (overlay, HUD, fallback) ---- */
+:root {
+  --text-soft: #c6cede;            /* body copy on panels */
+  --text-label: #9aa5ba;           /* mono labels; AA on the panel surface */
+  --panel-bg: rgba(6, 9, 15, 0.86);
+  --panel-bg-solid: #080b12;
+  --clear-dim: rgba(110, 243, 214, 0.38);
+
+  --hud-h: 3.5rem;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --rail-w: 3.25rem;
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

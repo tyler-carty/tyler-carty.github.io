@@ -85,7 +85,9 @@ export const portfolioData = {
         "Implemented role-based access control and automated reporting",
         "Reduced administrative overhead by 95% through automation of manual tasks"
       ],
-      technologies: ["React", "Node.js"]
+      technologies: ["React", "Node.js"],
+      // Headline figure shown on the site; restates the third achievement.
+      metric: { value: "−95%", label: "administrative overhead, through automation" }
     }
   ],
 
@@ -134,8 +136,8 @@ export const portfolioData = {
       id: 4,
       title: "Portfolio Website",
       category: "Personal",
-      description: "Modern, responsive portfolio website built with React and Tailwind CSS.",
-      technologies: ["React", "Tailwind CSS", "Framer Motion"],
+      description: "This site: a scroll-driven 3D data pipeline built with React, Vite and three.js / react-three-fiber.",
+      technologies: ["React", "Vite", "three.js", "react-three-fiber"],
       github: "https://github.com/tyler-carty/tyler-carty.github.io",
       demo: "https://tylercartwright.co.uk",
       featured: false

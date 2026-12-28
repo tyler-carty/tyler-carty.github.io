@@ -1,0 +1,175 @@
+/* Fixed instrument chrome: top bar, progress line, stage rail. */
+
+.hud { position: relative; z-index: 20; }
+
+.hud__progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  z-index: 22;
+  background: var(--line);
+}
+.hud__progress span {
+  display: block;
+  height: 100%;
+  background: var(--clear);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hud__bar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 21;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--hud-h);
+  padding: 2px var(--gutter) 0;
+  background: linear-gradient(to bottom, rgba(5, 7, 12, 0.9), rgba(5, 7, 12, 0.55) 70%, rgba(5, 7, 12, 0));
+}
+
+.hud__mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.75rem;
+  color: var(--text);
+  text-decoration: none;
+  font: 500 0.78rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hud__mark-box {
+  display: grid;
+  place-items: center;
+  width: 1.9rem; height: 1.9rem;
+  border: 1px solid var(--line-strong);
+  color: var(--clear);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+.hud__mark-name { transition: opacity 0.3s; }
+/* on the hero the name is already the headline */
+.hud[data-at-top='true'] .hud__mark-name { opacity: 0; }
+
+.hud__actions { margin-left: auto; display: flex; gap: 0.5rem; }
+.btn--small { min-height: 2.25rem; padding: 0 0.8rem; font-size: 0.72rem; }
+.btn--ghost { background: rgba(6, 9, 15, 0.7); }
+
+.hud__chip { display: none; }
+
+/* ---------- stage rail (desktop: right edge) ---------- */
+
+.rail {
+  position: fixed;
+  right: calc(var(--gutter) - 1.5rem);
+  top: 50%;
+  z-index: 21;
+  transform: translateY(-50%);
+}
+.rail ol { list-style: none; margin: 0; padding: 0; display: grid; justify-items: end; }
+.rail__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  height: 2.25rem;
+  padding: 0 0 0 0.6rem;
+  border: 0;
+  background: none;
+  color: var(--text-label);
+  font: 500 0.7rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.rail__name {
+  padding: 0.35rem 0.5rem;
+  background: var(--panel-bg-solid);
+  border: 1px solid var(--line);
+  color: var(--text);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(0.4rem);
+  transition: opacity 0.2s, transform 0.2s var(--ease-out);
+  pointer-events: none;
+}
+.rail__item:hover .rail__name,
+.rail__item:focus-visible .rail__name { opacity: 1; transform: none; }
+.rail__code { text-shadow: 0 0 6px var(--bg), 0 0 2px var(--bg); }
+.rail__tick {
+  width: 0.75rem; height: 1px;
+  background: currentColor;
+  transition: width 0.3s var(--ease-out), background-color 0.2s;
+}
+.rail__item[data-passed] { color: var(--text-soft); }
+.rail__item:hover { color: var(--text); }
+.rail__item[aria-current] { color: var(--clear); }
+.rail__item[aria-current] .rail__tick { width: 1.6rem; height: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hud *, .hud *::before { transition: none !important; }
+}
+
+/* ---------- mobile: chip + dropdown ---------- */
+
+@media (max-width: 768px) {
+  .hud__bar {
+    padding: 2px 0.75rem 0;
+    gap: 0.5rem;
+    background: rgba(5, 7, 12, 0.88);
+    border-bottom: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .hud__mark-name { display: none; }
+  .hud__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: 500 0.72rem/1 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .hud__chip-code { color: var(--clear); }
+  .hud__chip-caret { margin-left: 0.4em; color: var(--text-label); }
+
+  .btn--small { min-height: 2.75rem; min-width: 2.75rem; padding: 0 0.7rem; }
+  .btn__label--compact { display: none; }
+  .hud__actions .btn { gap: 0; }
+
+  .rail {
+    top: var(--hud-h);
+    left: 0; right: 0;
+    transform: none;
+    display: none;
+    background: var(--panel-bg-solid);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .rail[data-open='true'] { display: block; }
+  .rail ol { justify-items: stretch; }
+  .rail__item {
+    width: 100%;
+    height: 2.75rem;
+    flex-direction: row-reverse;
+    padding: 0 0.9rem;
+    gap: 0.75rem;
+  }
+  .rail__name {
+    opacity: 1;
+    transform: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+  }
+}

@@ -1,0 +1,70 @@
+/* Recruiters print. Plain black on white, no chrome, links expanded. */
+@media print {
+  @page { margin: 16mm 14mm; }
+
+  html, body { background: #fff !important; color: #000 !important; }
+  .scene-layer, .backdrop, .hud, .skip-link, .scrollcue, .btn, .overlay svg { display: none !important; }
+
+  .overlay { font-size: 10.5pt; line-height: 1.4; }
+  .overlay * {
+    color: #000 !important;
+    background: none !important;
+    border-color: #999 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    -webkit-text-stroke: 0 !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .overlay__main::before, .stage::before, .stage::after, .stage__pin::before,
+  .panel::before, .panel::after { display: none !important; }
+
+  .overlay .stage, .overlay .stage[data-fits] {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 0 7mm !important;
+  }
+  .overlay .stage__pin, .overlay .stage[data-fits] .stage__pin {
+    position: static !important;
+    display: block !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+  .overlay .panel { width: auto !important; max-width: none !important; padding: 0 !important; border: 0 !important; }
+  .overlay .hero { display: block !important; padding: 0 !important; }
+  .hero__name { font-size: 30pt !important; font-stretch: 100% !important; letter-spacing: 0 !important; }
+  .hero__name span { display: inline !important; }
+  .hero__bottom { display: block !important; margin-top: 3mm; }
+  .hero__frame { display: none !important; }
+
+  .panel__title, .output__title { font-size: 15pt !important; }
+  .metrics { margin: 3mm 0 !important; grid-template-columns: 1fr 1fr; column-gap: 8mm; }
+  .metric { padding: 2mm 0 !important; }
+  .metric__value { font-size: 20pt !important; }
+  .stage--station, .branch { break-inside: avoid; }
+  .tags li:not(:last-child)::after { color: #000 !important; }
+
+  .overlay a { text-decoration: none !important; }
+  .overlay a[href^='http']::after {
+    content: ' <' attr(href) '>';
+    font: 400 8pt var(--font-mono);
+    text-transform: none;
+    letter-spacing: 0;
+    word-break: break-all;
+  }
+  .output__email a { font-size: 13pt !important; }
+  .colophon { display: block !important; padding: 3mm 0 0 !important; }
+}
+
+@media print {
+  .hero a[href^='mailto:']::after {
+    content: ' <' attr(href) '>';
+    font: 400 8pt var(--font-mono);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+}
